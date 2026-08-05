@@ -4,6 +4,30 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/), and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-08-05
+
+### Added
+- **Standard `skill.json` manifest** at the repo root — a portable, marketplace-friendly
+  description of the skill (name, displayName, version, keywords, `platforms`, `install`).
+  Mirrors the convention used by mature cross-agent skill repos.
+- **6 more agent integrations — coverage grows 8 → 15.** Native rule files now ship for
+  **Kiro** (`.kiro/steering/`), **RooCode** (`.roo/rules/`), **Kilo Code** (`.roo/rules/`),
+  **Trae** (`.trae/rules/`), **CodeBuddy** (`.codebuddy/rules/`), and **Augment**
+  (`.augment/rules/`), each with the correct frontmatter for that agent. See the
+  compatibility table in `README.md` and the wiring docs in `agents/`.
+- **Pre-delivery checklist + anti-patterns** in `references/principles.md`: an 8-point
+  accessibility acceptance list and a "common mistakes" section, so consumers can verify a
+  generated system before shipping. Surfaced from `SKILL.md` and `INSTRUCTIONS.md`.
+- **Community health files**: `CODE_OF_CONDUCT.md` (Contributor Covenant) and `SECURITY.md`.
+- **Richer README badges** (version, stars, 15-agent platform count, WCAG AA) in both
+  English and 中文, plus bilingual "Pre-delivery Checklist" sections and an updated
+  Roadmap (the CI validation item is now done).
+
+### Changed
+- **CI now enforces version consistency** (`SKILL.md` version == `CHANGELOG` top version;
+  and == the git tag when a release tag triggers the run). A forgotten version bump fails
+  CI instead of shipping silently.
+
 ## [1.4.1] - 2026-07-20
 
 ### Fixed

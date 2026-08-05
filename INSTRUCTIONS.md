@@ -124,5 +124,5 @@ WCAG AA（自动校验，不达标则自动微调），可读性始终优先。
 
 ## References · 参考
 
-- [`references/principles.md`](references/principles.md) — design rules the generator enforces, plus the grayscale test.
-  · 生成器遵循的设计原则，以及去饱和灰度测试。
+- [`references/principles.md`](references/principles.md) — design rules the generator enforces, the grayscale test, a **pre-delivery checklist**, and **common mistakes / anti-patterns**.
+  · 生成器遵循的设计原则、去饱和灰度测试、**交付前验收清单**与**常见错误 / 反模式**。

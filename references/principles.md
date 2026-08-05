@@ -59,3 +59,56 @@ too much structural work — fix the gray ramp first, then re-add temperature.
 - Shadow color matches brand temperature. Pure black shadows belong to no system.
 - Every interactive state (hover/focus/active) is tinted with `--color-brand-subtle`
   or a slightly more saturated surface — never a flat gray overlay.
+
+## Pre-delivery checklist · 交付前验收清单
+
+Run this before you ship a system the generator produced. The generator enforces
+most of it automatically, but the checklist catches the *human* steps (wiring,
+review, edge brands).
+
+- [ ] **No pure neutrals** — grep the output for `#FFFFFF`, `#000000`, `#808080`.
+      None should appear (degenerate black/white/gray brands are the only exception,
+      and even then the generator keeps a brand-lean where a hue exists).
+- [ ] **Contrast** — body text vs its surface is ≥ 4.5:1; muted text vs surface is
+      ≥ 3:1; `--color-on-brand` (text on the brand button) is ≥ 4.5:1 on the
+      brand hue. The generator guarantees this, but re-check after any hand-tune.
+- [ ] **Dark mode** — open `preview.html`, toggle dark, and confirm the topbar
+      title + body text stay legible. Tinting must not wash out in dark.
+- [ ] **Grayscale test** — desaturate the rendered UI; hierarchy (background →
+      surface → text → muted) must still read. If it collapses, fix the gray ramp
+      first, then re-add temperature.
+- [ ] **Semantic signal preserved** — error stays red, warning amber, success
+      green; the generator only leans them a few degrees toward the brand, never
+      swaps the hue.
+- [ ] **Interactive states tinted** — hover/focus/active use `--color-brand-subtle`
+      or a more saturated surface, not a gray overlay.
+- [ ] **Drop-in sanity** — `tokens.css` `:root` variables override the framework
+      defaults without a specificity war; no `!important` needed.
+- [ ] **Format parity** — if you emitted `--format all`, `tokens.css`,
+      `tokens.json` (DTCG), `tailwind.config.js`, and `_tokens.scss` all exist and
+      carry the same values.
+
+## Common mistakes / anti-patterns · 常见错误与反模式
+
+- **Pure neutrals "for safety."** Designers sometimes reset a value to `#FFF` to
+  "be sure it's clean." That is exactly the cheap look. Keep the 2–3% hue-lean.
+- **Over-tinting.** `tint-strength: strong` on an already-saturated brand reads as
+  "themed," not "designed." Default `normal` is right for most products; reserve
+  `strong` for brand-forward marketing surfaces.
+- **Trusting the hue for structure.** Temperature is a *finish*, not a hierarchy
+  system. Never let the brand hue carry the contrast budget — lightness does.
+- **Forgetting dark mode in review.** Tinted light themes often look great and
+  then wash out in dark. Always toggle before sign-off.
+- **Swapping semantic hues "to match brand."** A blue error in a blue product is a
+  wrong signal. Lean, don't swap.
+- **Hand-editing a token then skipping the contrast re-check.** One nudge can drop
+  a pair below AA. Re-run the generator or re-measure after any manual change.
+- **Mixing token sources.** Don't patch half the set from one brand color and half
+  from another — pick one brand and regenerate the whole set.
+
+## Why this skill exists
+
+The cheap-vs-premium gap is almost never the layout or the font. It is the
+neutrals. Flat `#FFF`/`#000`/`#808080` read as "template"; a 2–3% brand hue-lean
+reads as "someone designed this." This skill automates that single, high-leverage
+move — and keeps it accessible while it does.
