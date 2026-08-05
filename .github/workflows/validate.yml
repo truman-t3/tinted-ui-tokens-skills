@@ -5,6 +5,7 @@ name: Validate Skill
 on:
   push:
     branches: [main]
+    tags: ['v*.*.*']
     paths:
       - 'SKILL.md'
       - 'INSTRUCTIONS.md'
@@ -42,6 +43,31 @@ jobs:
         # lowercase) don't crash; invalid input is rejected with a non-zero exit.
         run: python scripts/smoke_test.py
 
+      - name: Version consistency (SKILL.md == CHANGELOG; == tag on release)
+        # Guardrail (mirrors the reference repo's "check asset sync" idea):
+        # the in-repo version must agree across SKILL.md and CHANGELOG, and when a
+        # tag triggered this run the tag must match too. Catches forgotten bumps.
+        run: |
+          python - <<'PY'
+          import re, subprocess, sys, os
+          def sh(c):
+              return subprocess.check_output(c, shell=True, text=True).strip()
+          skill = open('SKILL.md', encoding='utf-8').read()
+          skill_v = re.search(r'^version:\s*(\S+)', skill, re.M).group(1)
+          chg = open('CHANGELOG.md', encoding='utf-8').read()
+          chg_v = re.search(r'^##\s*\[(\d+\.\d+\.\d+)\]', chg, re.M).group(1)
+          print(f"SKILL.md={skill_v}  CHANGELOG={chg_v}")
+          if skill_v != chg_v:
+              print("VERSION MISMATCH: SKILL.md and CHANGELOG top version differ"); sys.exit(1)
+          ref = os.environ.get('GITHUB_REF', '')
+          if ref.startswith('refs/tags/v'):
+              tag_v = ref[len('refs/tags/v'):]
+              print(f"tag={tag_v}")
+              if tag_v != skill_v:
+                  print("VERSION MISMATCH: git tag and SKILL.md differ"); sys.exit(1)
+          print("version OK")
+          PY
+
       - name: Summary
         if: always()
-        run: echo "Validation complete — frontmatter + generator smoke + extreme-color robustness + semantic sanity."
+        run: echo "Validation complete — frontmatter + generator smoke + extreme-color robustness + semantic sanity + version consistency."

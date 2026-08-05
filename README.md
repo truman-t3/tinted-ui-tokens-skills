@@ -7,6 +7,10 @@
 [![Engine: Python 3.10+](https://img.shields.io/badge/engine-Python%203.10%2B-green.svg)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Live examples](https://img.shields.io/badge/live-examples-2563EB.svg)](https://truman-t3.github.io/tinted-ui-tokens-skills/examples/)
+[![Version](https://img.shields.io/github/v/release/truman-t3/tinted-ui-tokens-skills?label=version&color=blue)](https://github.com/truman-t3/tinted-ui-tokens-skills/releases)
+[![Stars](https://img.shields.io/github/stars/truman-t3/tinted-ui-tokens-skills?style=social)](https://github.com/truman-t3/tinted-ui-tokens-skills/stargazers)
+[![Platforms](https://img.shields.io/badge/agents-15%20supported-9cf)](agents/)
+[![Accessibility](https://img.shields.io/badge/WCAG%20AA-%E2%89%A5%204.5%3A1-brightgreen)](references/principles.md)
 
 English | [中文](#chinese)
 
@@ -14,8 +18,9 @@ English | [中文](#chinese)
 
 A **cross-agent** skill that turns one brand color into a complete,
 production-ready **brand-tinted design-token system** — so your UI stops looking
-cheap from flat neutral colors. It works in Claude Code, Cursor, OpenAI Codex,
-Cline, Aider, WindSurf, GitHub Copilot, Gemini CLI, and WorkBuddy.
+cheap from flat neutral colors. It works in **15 AI coding agents**
+(Claude Code, Cursor, OpenAI Codex, Cline, Aider, WindSurf, GitHub Copilot,
+Gemini CLI, Kiro, RooCode, Kilo Code, Trae, CodeBuddy, Augment, and WorkBuddy).
 
 No pure neutral colors anywhere (`#FFFFFF`, `#000000`, `#808080`): every
 background, surface, border, text layer, shadow, semantic color, gradient, and
@@ -66,6 +71,12 @@ goes*. Full wiring steps are in [`agents/`](agents/).
 | **WindSurf** | `.windsurfrules` | repo root or `~` | Python script | ✅ Supported |
 | **GitHub Copilot** | `copilot-instructions.md` | `.github/` | Python script | ✅ Supported |
 | **Gemini CLI** | `GEMINI.md` | repo root or `~` | Python script | ✅ Supported |
+| **Kiro** | steering `.md` | `.kiro/steering/` | Python script | ✅ Supported |
+| **RooCode** | `.roo/rules/*.md` | `.roo/rules/` | Python script | ✅ Supported |
+| **Kilo Code** | `.roo/rules/*.md` | `.roo/rules/` | Python script | ✅ Supported |
+| **Trae** | `.trae/rules/*.md` | `.trae/rules/` | Python script | ✅ Supported |
+| **CodeBuddy** | `.codebuddy/rules/*.md` | `.codebuddy/rules/` | Python script | ✅ Supported |
+| **Augment** | `.augment/rules/*.md` | `.augment/rules/` | Python script | ✅ Supported |
 | **WorkBuddy** | `SKILL.md` (skills) | `~/.workbuddy/skills/tinted-ui-tokens-skills/` | Python script | ✅ Supported |
 
 > All agents share the same engine and the same [`INSTRUCTIONS.md`](INSTRUCTIONS.md).
@@ -90,6 +101,12 @@ git clone https://github.com/truman-t3/tinted-ui-tokens-skills ./tinted-ui-token
 | **WindSurf** | `cp tinted-ui-tokens-skills/agents/windsurf/.windsurfrules .windsurfrules` |
 | **GitHub Copilot** | `cp tinted-ui-tokens-skills/agents/copilot/copilot-instructions.md .github/copilot-instructions.md` |
 | **Gemini CLI** | `cp tinted-ui-tokens-skills/agents/gemini-cli/GEMINI.md GEMINI.md` |
+| **Kiro** | `cp tinted-ui-tokens-skills/agents/kiro/tinted-ui-tokens.md .kiro/steering/tinted-ui-tokens.md` |
+| **RooCode** | `cp tinted-ui-tokens-skills/agents/roocode/tinted-ui-tokens.md .roo/rules/tinted-ui-tokens.md` |
+| **Kilo Code** | `cp tinted-ui-tokens-skills/agents/kilocode/tinted-ui-tokens.md .roo/rules/tinted-ui-tokens.md` |
+| **Trae** | `cp tinted-ui-tokens-skills/agents/trae/tinted-ui-tokens.md .trae/rules/tinted-ui-tokens.md` |
+| **CodeBuddy** | `cp tinted-ui-tokens-skills/agents/codebuddy/tinted-ui-tokens.md .codebuddy/rules/tinted-ui-tokens.md` |
+| **Augment** | `cp tinted-ui-tokens-skills/agents/augment/tinted-ui-tokens.md .augment/rules/tinted-ui-tokens.md` |
 | **WorkBuddy** | Copy the repo to `~/.workbuddy/skills/tinted-ui-tokens-skills/`, or install from the Skills panel |
 
 > Full per-agent steps (global vs project scope, multiple projects) are in
@@ -114,6 +131,20 @@ Then wire it into your agent by following the matching doc in
 - Refresh an existing UI: drop `tokens.css` in and replace pure neutrals with the tinted set.
 - Compare directions: generate for two brand colors and eyeball the previews.
 - Hand-tune: change the blend factor in `build_tokens()` for a stronger or weaker tint.
+
+## Pre-delivery Checklist
+
+Before shipping a system the generator produced, run this 8-point check
+(full version with rationale in [`references/principles.md`](references/principles.md)):
+
+- [ ] **No pure neutrals** — no `#FFFFFF` / `#000000` / `#808080` in the output.
+- [ ] **Contrast** — body ≥ 4.5:1, muted ≥ 3:1, `--color-on-brand` ≥ 4.5:1.
+- [ ] **Dark mode** — toggle `preview.html`; title + body stay legible.
+- [ ] **Grayscale test** — desaturate; hierarchy still reads.
+- [ ] **Semantic signal** — error red / warning amber / success green, only leaned.
+- [ ] **Interactive states** — hover/focus/active use `--color-brand-subtle`.
+- [ ] **Drop-in sanity** — `:root` vars override framework defaults, no `!important`.
+- [ ] **Format parity** — `tokens.css` / `.json` / `tailwind.config.js` / `_tokens.scss` agree.
 
 ## Requirements
 
@@ -180,7 +211,7 @@ the desaturation grayscale test.
 - `INSTRUCTIONS.md` — agent-neutral instruction set (paste into any agent's rules)
 - `scripts/generate_tokens.py` — the token generator (the engine)
 - `references/principles.md` — design principles
-- `agents/` — per-agent wiring docs (Claude Code, Cursor, Codex, Cline, Aider, WindSurf, Copilot, Gemini)
+- `agents/` — per-agent wiring docs (Claude Code, Cursor, Codex, Cline, Aider, WindSurf, Copilot, Gemini, Kiro, RooCode, Kilo Code, Trae, CodeBuddy, Augment, WorkBuddy)
 - `README.md` — this document
 
 ## Notes
@@ -191,10 +222,11 @@ the grayscale test in [`references/principles.md`](references/principles.md).
 
 ## Roadmap
 
-- [ ] Tailwind / Figma variable export
+- [x] GitHub Action to validate the skill on every change (frontmatter + generator smoke + golden + contrast + version check)
+- [ ] One-command install script (`install.sh` / `install.ps1`)
+- [ ] Figma Variables export
 - [ ] Brand-color extraction from an uploaded screenshot
 - [ ] More example palettes (cool / warm / balanced) on a comparison page
-- [ ] GitHub Action to validate the skill on every change
 
 ## License
 
@@ -208,12 +240,17 @@ MIT
 
 [English](#english) | 中文
 
+[![Version](https://img.shields.io/github/v/release/truman-t3/tinted-ui-tokens-skills?label=version&color=blue)](https://github.com/truman-t3/tinted-ui-tokens-skills/releases)
+[![Stars](https://img.shields.io/github/stars/truman-t3/tinted-ui-tokens-skills?style=social)](https://github.com/truman-t3/tinted-ui-tokens-skills/stargazers)
+[![Platforms](https://img.shields.io/badge/agents-15%20supported-9cf)](agents/)
+[![Accessibility](https://img.shields.io/badge/WCAG%20AA-%E2%89%A5%204.5%3A1-brightgreen)](references/principles.md)
+
 > **▶ 在线预览：** https://truman-t3.github.io/tinted-ui-tokens-skills/examples/ —— 四个品牌色（蓝 / 绿 / 暖 / 紫），明暗双主题，WCAG AA 保证。源码见 [`examples/`](examples/)。
 
 一个**跨 agent** 的技能：输入一个品牌色，自动生成一套完整、可直接上线的「染色中性色」
-设计 Token 系统——让你的 UI 不再因为扁平的中性色而显得廉价。它可在 Claude Code、
-Cursor、OpenAI Codex、Cline、Aider、WindSurf、GitHub Copilot、Gemini CLI 与
-WorkBuddy 中使用。
+设计 Token 系统——让你的 UI 不再因为扁平的中性色而显得廉价。它可在 **15 个 AI 编程 agent**
+中使用（Claude Code、Cursor、Codex、Cline、Aider、WindSurf、Copilot、Gemini、Kiro、
+RooCode、Kilo Code、Trae、CodeBuddy、Augment 与 WorkBuddy）。
 
 任何地方都不使用纯中性色（`#FFFFFF`、`#000000`、`#808080`）：每一个背景、表面、边框、
 文字层级、阴影、语义色、渐变与图标，都带上一小撮品牌色的温度。
@@ -259,6 +296,12 @@ WorkBuddy 中使用。
 | **WindSurf** | `.windsurfrules` | 仓库根目录或 `~` | Python 脚本 | ✅ 支持 |
 | **GitHub Copilot** | `copilot-instructions.md` | `.github/` | Python 脚本 | ✅ 支持 |
 | **Gemini CLI** | `GEMINI.md` | 仓库根目录或 `~` | Python 脚本 | ✅ 支持 |
+| **Kiro** | steering `.md` | `.kiro/steering/` | Python 脚本 | ✅ 支持 |
+| **RooCode** | `.roo/rules/*.md` | `.roo/rules/` | Python 脚本 | ✅ 支持 |
+| **Kilo Code** | `.roo/rules/*.md` | `.roo/rules/` | Python 脚本 | ✅ 支持 |
+| **Trae** | `.trae/rules/*.md` | `.trae/rules/` | Python 脚本 | ✅ 支持 |
+| **CodeBuddy** | `.codebuddy/rules/*.md` | `.codebuddy/rules/` | Python 脚本 | ✅ 支持 |
+| **Augment** | `.augment/rules/*.md` | `.augment/rules/` | Python 脚本 | ✅ 支持 |
 | **WorkBuddy** | `SKILL.md`（skills） | `~/.workbuddy/skills/tinted-ui-tokens-skills/` | Python 脚本 | ✅ 支持 |
 
 > 所有 agent 共用同一个引擎与同一份 [`INSTRUCTIONS.md`](INSTRUCTIONS.md)。克隆仓库后，
@@ -283,6 +326,12 @@ git clone https://github.com/truman-t3/tinted-ui-tokens-skills ./tinted-ui-token
 | **WindSurf** | `cp tinted-ui-tokens-skills/agents/windsurf/.windsurfrules .windsurfrules` |
 | **GitHub Copilot** | `cp tinted-ui-tokens-skills/agents/copilot/copilot-instructions.md .github/copilot-instructions.md` |
 | **Gemini CLI** | `cp tinted-ui-tokens-skills/agents/gemini-cli/GEMINI.md GEMINI.md` |
+| **Kiro** | `cp tinted-ui-tokens-skills/agents/kiro/tinted-ui-tokens.md .kiro/steering/tinted-ui-tokens.md` |
+| **RooCode** | `cp tinted-ui-tokens-skills/agents/roocode/tinted-ui-tokens.md .roo/rules/tinted-ui-tokens.md` |
+| **Kilo Code** | `cp tinted-ui-tokens-skills/agents/kilocode/tinted-ui-tokens.md .roo/rules/tinted-ui-tokens.md` |
+| **Trae** | `cp tinted-ui-tokens-skills/agents/trae/tinted-ui-tokens.md .trae/rules/tinted-ui-tokens.md` |
+| **CodeBuddy** | `cp tinted-ui-tokens-skills/agents/codebuddy/tinted-ui-tokens.md .codebuddy/rules/tinted-ui-tokens.md` |
+| **Augment** | `cp tinted-ui-tokens-skills/agents/augment/tinted-ui-tokens.md .augment/rules/tinted-ui-tokens.md` |
 | **WorkBuddy** | 把仓库复制到 `~/.workbuddy/skills/tinted-ui-tokens-skills/`，或在技能面板安装 |
 
 > 各 agent 的完整步骤（全局 vs 项目级、多个项目）见 [`agents/`](agents/)。
@@ -306,6 +355,20 @@ python ./tinted-ui-tokens-skills/scripts/generate_tokens.py --brand "#2563EB" --
 - 翻新现有 UI：把 `tokens.css` 丢进去，用染色集合替换纯中性色。
 - 对比方向：分别用两个品牌色各生成一套，直接看预览挑方向。
 - 手动微调：改 `build_tokens()` 里的混合系数，让染色更强或更弱。
+
+## 交付前验收清单
+
+发布生成器产出的系统前，先过这 8 项检查（带原理的完整版见
+[`references/principles.md`](references/principles.md)）：
+
+- [ ] **无纯中性色** —— 输出里没有 `#FFFFFF` / `#000000` / `#808080`。
+- [ ] **对比度** —— 正文 ≥ 4.5:1、弱化文字 ≥ 3:1、`--color-on-brand` ≥ 4.5:1。
+- [ ] **暗色模式** —— 切换 `preview.html`，标题与正文仍清晰。
+- [ ] **灰度测试** —— 去饱和后层级仍成立。
+- [ ] **语义信号** —— 错误红 / 警告琥珀 / 成功绿，只轻推不换色。
+- [ ] **交互态** —— hover/focus/active 用 `--color-brand-subtle`。
+- [ ] **即用性** —— `:root` 变量能覆盖框架默认值，无需 `!important`。
+- [ ] **格式一致** —— `tokens.css` / `.json` / `tailwind.config.js` / `_tokens.scss` 数值一致。
 
 ## 使用要求
 
@@ -367,7 +430,7 @@ WCAG AA——生成器会实测对比度并在不达标时自动微调文字，�
 - `INSTRUCTIONS.md` — 与 agent 无关的指令集（可粘贴进任意 agent 规则）
 - `scripts/generate_tokens.py` — Token 生成引擎
 - `references/principles.md` — 设计原则
-- `agents/` — 各 agent 接入文档（Claude Code、Cursor、Codex、Cline、Aider、WindSurf、Copilot、Gemini）
+- `agents/` — 各 agent 接入文档（Claude Code、Cursor、Codex、Cline、Aider、WindSurf、Copilot、Gemini、Kiro、RooCode、Kilo Code、Trae、CodeBuddy、Augment、WorkBuddy）
 - `README.md` — 本说明文档
 
 ## 说明
@@ -378,10 +441,11 @@ WCAG AA——生成器会实测对比度并在不达标时自动微调文字，�
 
 ## 路线图
 
-- [ ] 输出 Tailwind / Figma 变量
+- [x] 用 GitHub Action 在每次改动时自动校验技能（frontmatter + 生成器冒烟 + golden + 对比度 + 版本一致性）
+- [ ] 一键安装脚本（`install.sh` / `install.ps1`）
+- [ ] 输出 Figma Variables
 - [ ] 从上传的截图自动提取品牌色
 - [ ] 在对比页上给出更多示例配色（冷 / 暖 / 中性）
-- [ ] 用 GitHub Action 在每次改动时自动校验技能
 
 ## 开源协议
 
