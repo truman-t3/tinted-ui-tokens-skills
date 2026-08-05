@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Tinted UI Token System
+   Brand : #DC2626   Temperature : warm
+   Generated : 2026-08-05
+   Method: every neutral surface is blended a few percent toward the brand
+   hue, so the brand "flows through" the system instead of sitting on top.
+   No pure #FFFFFF / #000000 / #808080 anywhere. Text on each surface is
+   checked against WCAG AA and nudged if needed, so readability always wins.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  /* Brand */
+  --color-brand:        #DC2626;
+  --color-brand-subtle: #FAE1E1;
+  --color-on-brand:     #FEF6F6;   /* readable text placed ON --color-brand */
+
+  /* Surfaces - tinted by brand */
+  --color-bg:           #F7F1F1;
+  --color-surface:      #FEFBFB;
+  --color-surface-2:    #F0E7E7;
+  --color-border:       #E4D8D8;
+  --color-border-strong:#C9B5B5;
+
+  /* Text - near-black/near-white with a hue lean (WCAG AA checked) */
+  --color-text:         #311414;
+  --color-text-2:       #614444;
+  --color-text-muted:   #A68585;
+
+  /* Semantic - nudged toward brand temperature */
+  --color-error:         #D52D2D;
+  --color-error-subtle:  #F5C6C6;
+  --color-warning:       #EA9516;
+  --color-warning-subtle:#F8D5C2;
+  --color-success:       #27974A;
+  --color-success-subtle:#DAD6CA;
+
+  /* Shadows - brand hue, never pure black */
+  --shadow-sm: 0 1px 3px rgba(220, 38, 38, 0.08), 0 0 0 1px rgba(220, 38, 38, 0.04);
+  --shadow-md: 0 4px 16px rgba(220, 38, 38, 0.1), 0 1px 4px rgba(220, 38, 38, 0.06);
+  --shadow-lg: 0 12px 40px rgba(220, 38, 38, 0.12), 0 2px 8px rgba(220, 38, 38, 0.06);
+}
+
+[data-theme="dark"] {
+  --color-brand-subtle: #4A1E27;
+  --color-on-brand:     #FEF6F6;
+
+  --color-bg:           #241318;
+  --color-surface:      #261C27;
+  --color-surface-2:    #2B222F;
+  --color-border:       #312736;
+  --color-border-strong:#3E364A;
+
+  --color-text:         #E8E5ED;
+  --color-text-2:       #8F93AC;
+  --color-text-muted:   #828396;
+
+  --color-error-subtle:  #4A242F;
+  --color-warning-subtle:#4E372B;
+  --color-success-subtle:#2B3734;
+
+  --shadow-sm: 0 0 0 1px rgba(220, 38, 38, 0.1);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.40), 0 0 0 1px rgba(220, 38, 38, 0.06);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(220, 38, 38, 0.08);
+}

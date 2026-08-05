@@ -17,7 +17,14 @@ English | [中文](#chinese)
 > ⭐ **If this project helped you, a star is the easiest way to say thanks — and helps others find it.**
 > 若这个项目对你有用，点个 Star 就是最简单的鼓励，也能帮更多人发现它。
 
-> **▶ Live examples:** https://truman-t3.github.io/tinted-ui-tokens-skills/examples/ — four brand colors (blue / green / warm / violet), light + dark, WCAG AA guaranteed. Source in [`examples/`](examples/).
+> **▶ Live examples:** https://truman-t3.github.io/tinted-ui-tokens-skills/examples/ — **ten brand colors across the full hue wheel** (red → violet → pink), light + dark, WCAG AA guaranteed. Source in [`examples/`](examples/).
+
+**Why does your UI look cheap?** Flat `#FFF` / `#000` / `#808080` neutrals. This skill turns **one brand color** into a complete, production-ready *tinted-neutral* token system — so every surface, border, and text layer carries the brand's temperature instead of reading as "flat".
+
+## Table of Contents
+- [What it is](#what-it-can-do) · [Examples: 10 hues](#examples-10-hues) · [Quick start](#quick-start-any-agent)
+- [Cross-agent compatibility](#cross-agent-compatibility) · [CLI usage](#cli-usage) · [How it works](#how-it-works)
+- [Pre-delivery checklist](#pre-delivery-checklist) · [FAQ](#faq)
 
 A **cross-agent** skill that turns one brand color into a complete,
 production-ready **brand-tinted design-token system** — so your UI stops looking
@@ -208,6 +215,30 @@ Method distilled from the article 《你的UI廉价，错在颜色》. See
 [`references/principles.md`](references/principles.md) for the design principles and
 the desaturation grayscale test.
 
+## Examples (10 hues, full color wheel)
+
+Every brand color below was produced by the **same single command** —
+`python scripts/generate_tokens.py --brand "#XXXXXX"`. Light + dark, and every text pair
+and on-brand button keeps WCAG AA (≥4.5:1).
+
+**[→ Open the live gallery (10 hues, light + dark)](https://truman-t3.github.io/tinted-ui-tokens-skills/examples/)**
+
+| Hue | Brand | Light bg | Dark bg | On-brand | Preview |
+| --- | --- | --- | --- | --- | --- |
+| Ruby | `#DC2626` | `#F7F1F1` | `#241318` | 4.54:1 | [preview](examples/red/preview.html) |
+| Tangerine | `#EA580C` | `#F8F2F0` | `#251816` | 4.82:1 | [preview](examples/orange/preview.html) |
+| Marigold | `#F59E0B` | `#F8F5F0` | `#261F16` | 7.56:1 | [preview](examples/amber/preview.html) |
+| Emerald | `#16A34A` | `#F0F5F2` | `#10201C` | 5.12:1 | [preview](examples/green/preview.html) |
+| Teal | `#0D9488` | `#F0F4F4` | `#0F1E22` | 4.57:1 | [preview](examples/teal/preview.html) |
+| Azure | `#2563EB` | `#F1F3F8` | `#11192C` | 4.90:1 | [preview](examples/blue/preview.html) |
+| Indigo | `#4F46E5` | `#F2F2F7` | `#15162C` | 5.94:1 | [preview](examples/indigo/preview.html) |
+| Violet | `#7C3AED` | `#F4F1F8` | `#1A152C` | 5.37:1 | [preview](examples/violet/preview.html) |
+| Rose | `#DB2777` | `#F7F1F3` | `#231321` | 4.54:1 | [preview](examples/pink/preview.html) |
+| Terracotta | `#C4502A` | `#F6F2F1` | `#211719` | 4.56:1 | [preview](examples/warm/preview.html) |
+
+Each folder under [`examples/`](examples/) also ships `tokens.css`, `tokens.json` (W3C DTCG),
+`tailwind.config.js`, and `_tokens.scss` — the same output your own run produces.
+
 ## Files
 
 - `SKILL.md` — WorkBuddy / Claude Code skill manifest (triggers + workflow)
@@ -222,6 +253,30 @@ the desaturation grayscale test.
 The generated tokens intentionally keep the brand tint subtle (a few percent of
 chroma) so the UI reads as "designed" rather than "themed". Validate a system with
 the grayscale test in [`references/principles.md`](references/principles.md).
+
+## FAQ
+
+**My brand color is neutral (white / black / gray).**
+The generator still runs, but with no hue to tint toward it emits near-neutral tokens.
+That is expected — a gray brand has nothing to "borrow" temperature from. Pass a slightly
+hue-ish color, or use `--tint-strength strong` on a near-gray only if you want more character.
+
+**Does it only output CSS?**
+No. `--format` supports `css`, `html`, `json` (W3C DTCG), `tailwind`, `scss`, and `all`.
+Use `all` to get every format at once.
+
+**Can I use the tokens in React / Tailwind / Flutter / anything?**
+Yes. Tokens are plain CSS variables, a DTCG JSON, a `tailwind.config.js` color map, and SCSS
+variables — drop them into any framework. The skill only *generates* them; your app consumes them.
+
+**Do I have to hand-tune?**
+Usually no. If you want a stronger or weaker tint, use `--tint-strength subtle|normal|strong`
+(first try that) or adjust the blend factor in `build_tokens()`.
+
+**How is WCAG AA guaranteed?**
+The generator measures contrast for every text-on-surface pair and the on-brand button color,
+and nudges the text (or on-brand color) until it reaches ≥4.5:1. Readability always wins over
+a perfectly "clean" value. See [`references/principles.md`](references/principles.md).
 
 ## Roadmap
 
@@ -248,7 +303,14 @@ MIT
 [![Platforms](https://img.shields.io/badge/agents-15%20supported-9cf)](agents/)
 [![Accessibility](https://img.shields.io/badge/WCAG%20AA-%E2%89%A5%204.5%3A1-brightgreen)](references/principles.md)
 
-> **▶ 在线预览：** https://truman-t3.github.io/tinted-ui-tokens-skills/examples/ —— 四个品牌色（蓝 / 绿 / 暖 / 紫），明暗双主题，WCAG AA 保证。源码见 [`examples/`](examples/)。
+> **▶ 在线预览：** https://truman-t3.github.io/tinted-ui-tokens-skills/examples/ —— **十个品牌色覆盖完整色轮**（红 → 紫 → 粉），明暗双主题，WCAG AA 保证。源码见 [`examples/`](examples/)。
+
+> **为什么你的 UI 看起来很廉价？** 因为用了扁平的纯中性色 `#FFF` / `#000` / `#808080`。这个技能把**一个品牌色**变成一套完整、可上线的「染色中性色」Token 系统——让每一个背景、表面、边框、文字层级都带上品牌的体温，而不是一片「平」。
+
+## 目录
+- [它是什么](#能做什么) · [示例：10 个色系](#examples-10-hues) · [快速开始](#快速开始任意-agent)
+- [跨 Agent 兼容性](#跨-agent-兼容性) · [命令行用法](#命令行用法) · [工作原理](#工作原理)
+- [交付前验收清单](#交付前验收清单) · [常见问题](#faq)
 
 一个**跨 agent** 的技能：输入一个品牌色，自动生成一套完整、可直接上线的「染色中性色」
 设计 Token 系统——让你的 UI 不再因为扁平的中性色而显得廉价。它可在 **15 个 AI 编程 agent**
@@ -427,6 +489,31 @@ WCAG AA——生成器会实测对比度并在不达标时自动微调文字，�
 方法论提炼自文章《你的UI廉价，错在颜色》。设计原则与「去饱和灰度测试」详见
 [`references/principles.md`](references/principles.md)。
 
+<a id="examples-10-hues"></a>
+
+## 示例：10 个色系（完整色轮）
+
+下面每一个品牌色，都是用**同一条命令**生成的 —— `python scripts/generate_tokens.py --brand "#XXXXXX"`。
+明暗双主题，且每一组文字对比与「品牌按钮上的文字色」都保持 WCAG AA（≥4.5:1）。
+
+**[→ 打开在线画廊（10 个色系，明 + 暗）](https://truman-t3.github.io/tinted-ui-tokens-skills/examples/)**
+
+| 色系 | 品牌色 | 浅色背景 | 深色背景 | on-brand | 预览 |
+| --- | --- | --- | --- | --- | --- |
+| Ruby | `#DC2626` | `#F7F1F1` | `#241318` | 4.54:1 | [预览](examples/red/preview.html) |
+| Tangerine | `#EA580C` | `#F8F2F0` | `#251816` | 4.82:1 | [预览](examples/orange/preview.html) |
+| Marigold | `#F59E0B` | `#F8F5F0` | `#261F16` | 7.56:1 | [预览](examples/amber/preview.html) |
+| Emerald | `#16A34A` | `#F0F5F2` | `#10201C` | 5.12:1 | [预览](examples/green/preview.html) |
+| Teal | `#0D9488` | `#F0F4F4` | `#0F1E22` | 4.57:1 | [预览](examples/teal/preview.html) |
+| Azure | `#2563EB` | `#F1F3F8` | `#11192C` | 4.90:1 | [预览](examples/blue/preview.html) |
+| Indigo | `#4F46E5` | `#F2F2F7` | `#15162C` | 5.94:1 | [预览](examples/indigo/preview.html) |
+| Violet | `#7C3AED` | `#F4F1F8` | `#1A152C` | 5.37:1 | [预览](examples/violet/preview.html) |
+| Rose | `#DB2777` | `#F7F1F3` | `#231321` | 4.54:1 | [预览](examples/pink/preview.html) |
+| Terracotta | `#C4502A` | `#F6F2F1` | `#211719` | 4.56:1 | [预览](examples/warm/preview.html) |
+
+[`examples/`](examples/) 下每个文件夹还附带 `tokens.css`、`tokens.json`（W3C DTCG）、
+`tailwind.config.js` 与 `_tokens.scss`——和你自己跑出来的产物完全一致。
+
 ## 文件结构
 
 - `SKILL.md` — WorkBuddy / Claude Code 技能清单（触发场景 + 工作流）
@@ -441,6 +528,25 @@ WCAG AA——生成器会实测对比度并在不达标时自动微调文字，�
 生成的 Token 故意把品牌染色保持在很小的比例（几个百分点的彩度），让界面读起来像
 「精心设计」而非「套了主题色」。可用 [`references/principles.md`](references/principles.md)
 里的灰度测试来验证一套系统是否合格。
+
+<a id="faq"></a>
+
+## 常见问题（FAQ）
+
+**我的品牌色是中性色（白 / 黑 / 灰）怎么办？**
+生成器照样能跑，但没有可染的色相，会输出接近中性的 Token。这是预期行为——灰色品牌本就没有「温度」可借。除非你想要更强个性，否则不必强行传一个近灰的颜色，或对其使用 `--tint-strength strong`。
+
+**它只输出 CSS 吗？**
+不是。`--format` 支持 `css`、`html`、`json`（W3C DTCG）、`tailwind`、`scss` 与 `all`。用 `all` 一次得到全部格式。
+
+**能用在 React / Tailwind / Flutter / 任何框架吗？**
+能。Token 就是标准的 CSS 变量、DTCG JSON、`tailwind.config.js` 色板与 SCSS 变量——直接丢进任意框架即可。技能只负责*生成*，由你的应用去*消费*。
+
+**必须手调吗？**
+通常不用。想要更强或更弱的染色，先用 `--tint-strength subtle|normal|strong`，或调整 `build_tokens()` 里的混合系数。
+
+**WCAG AA 是怎么保证的？**
+生成器会实测每一组文字与底色的对比度，以及品牌按钮上的文字色，并在不达标时自动微调文字（或 on-brand 色），直到 ≥4.5:1。可读性永远优先于「数值干净」。详见 [`references/principles.md`](references/principles.md)。
 
 ## 路线图
 

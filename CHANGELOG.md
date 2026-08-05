@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/), and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] - 2026-08-05
+
+### Added · 新增
+- **Examples 扩到 10 个色系（覆盖完整色轮）**：red / orange / amber / green / teal / blue / indigo / violet / pink / warm，每个 `--format all` 出全 5 种格式（css / html / json / tailwind / scss）。`examples/index.html` 画廊重写为 10 色系网格，每张卡用**真实生成**的 token 值渲染明暗双主题 UI 样例（含 on-brand 按钮与 error/warning/success 语义色点），线上预览同步刷新。
+- **README 借鉴成熟跨 agent skill 的「低门槛」写法**（参考 `nextlevelbuilder/ui-ux-pro-max-skill`）：痛点开场钩子（"Why does your UI look cheap?"）、目录导航(TOC)、10 色系示例表、FAQ / 自助排查小节；中英文同步。
+
+### Docs · 文档
+- `examples/README.md` 更新为 10 色系表。
+
 ## [1.5.0] - 2026-08-05
 
 ### Added
