@@ -11,6 +11,7 @@
 [![Stars](https://img.shields.io/github/stars/truman-t3/tinted-ui-tokens-skills?style=social)](https://github.com/truman-t3/tinted-ui-tokens-skills/stargazers)
 [![Platforms](https://img.shields.io/badge/agents-15%20supported-9cf)](agents/)
 [![Accessibility](https://img.shields.io/badge/WCAG%20AA-%E2%89%A5%204.5%3A1-brightgreen)](references/principles.md)
+[![Get it on SkillHub](https://img.shields.io/badge/SkillHub-install%20now-blue)](https://skillhub.cn/skills/tinted-ui-tokens-skills)
 
 English | [中文](#chinese)
 
@@ -121,6 +122,14 @@ git clone https://github.com/truman-t3/tinted-ui-tokens-skills ./tinted-ui-token
 
 > Full per-agent steps (global vs project scope, multiple projects) are in
 > [`agents/`](agents/).
+
+### Install via SkillHub (one command)
+
+The skill is also published on [SkillHub](https://skillhub.cn/skills/tinted-ui-tokens-skills) — install it with the official CLI in a single line (no clone needed):
+
+```bash
+skillhub install tinted-ui-tokens-skills --namespace user_fa423024
+```
 
 ## Quick Start (any agent)
 
@@ -310,6 +319,7 @@ MIT
 [![Stars](https://img.shields.io/github/stars/truman-t3/tinted-ui-tokens-skills?style=social)](https://github.com/truman-t3/tinted-ui-tokens-skills/stargazers)
 [![Platforms](https://img.shields.io/badge/agents-15%20supported-9cf)](agents/)
 [![Accessibility](https://img.shields.io/badge/WCAG%20AA-%E2%89%A5%204.5%3A1-brightgreen)](references/principles.md)
+[![Get it on SkillHub](https://img.shields.io/badge/SkillHub-install%20now-blue)](https://skillhub.cn/skills/tinted-ui-tokens-skills)
 
 > **▶ [在线画廊 →](https://truman-t3.github.io/tinted-ui-tokens-skills/examples/)** 十个品牌色覆盖完整色轮（红 → 紫 → 粉），明暗双主题，WCAG AA 保证。源码见 [`examples/`](examples/)。
 
@@ -408,6 +418,14 @@ git clone https://github.com/truman-t3/tinted-ui-tokens-skills ./tinted-ui-token
 | **WorkBuddy** | 把仓库复制到 `~/.workbuddy/skills/tinted-ui-tokens-skills/`，或在技能面板安装 |
 
 > 各 agent 的完整步骤（全局 vs 项目级、多个项目）见 [`agents/`](agents/)。
+
+### 通过 SkillHub 安装（一条命令）
+
+本技能也已发布在 [SkillHub](https://skillhub.cn/skills/tinted-ui-tokens-skills) —— 用官方 CLI 一行即可安装（无需 clone）：
+
+```bash
+skillhub install tinted-ui-tokens-skills --namespace user_fa423024
+```
 
 ## 快速开始（任意 agent）
 
