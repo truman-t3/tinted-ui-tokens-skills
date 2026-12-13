@@ -4,6 +4,43 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/), and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.7.0] - 2026-12-13
+
+### Added · 新增
+- **One-command installers — the last open Roadmap item is now done.**
+  `install.sh` (macOS / Linux / Git Bash) and `install.ps1` (Windows PowerShell 5.1+)
+  install the skill to `~/.workbuddy/skills/tinted-ui-tokens-skills` and can wire an
+  agent's native rule file into the current project in the same step
+  (`--agent cursor` / `-Agent cursor`). Supports `--dest`, `--force`, `--list`.
+  Runs offline from inside the repo; clones automatically if the script is downloaded
+  standalone. Covers all 15 agents.
+- **`scripts/test_install.py`** — cross-platform installer test suite (19 assertions):
+  list/help, agent rule wiring, overwrite guard, `--force`, payload exclusions
+  (`.git` / `__pycache__`), unknown-agent rejection, and an end-to-end run of the
+  **installed** generator. Wired into CI.
+- **`.gitattributes`** — pins LF for shell/Python files so a Windows checkout can't
+  turn `install.sh` into CRLF and break bash; CRLF for the PowerShell installer.
+- **`skill.json`**: added `skillhub` link; `install` now leads with the one-line
+  SkillHub command + installers, with manual clone as fallback.
+
+### Fixed · 修复
+- **`skill.json` version drift**: still `1.5.0` while the skill was at `1.6.0`.
+  All four version sources now agree (SKILL.md / CHANGELOG / skill.json / tag).
+- **CI version guard extended** to include `skill.json`, so a forgotten manifest
+  bump can never ship again.
+- **CI `paths` filter** now includes `skill.json`, `CHANGELOG.md`, `README.md`,
+  `examples/**`, `install.sh`, `install.ps1` — previously editing those alone
+  didn't trigger validation at all.
+
+### Docs · 文档
+- README (EN + ZH): Quick Install now leads with the one-command installer;
+  Roadmap's installer item checked off.
+- Changelog entries for the two commits that landed after the v1.6.0 tag and were
+  never released (`adf2c5c`, `20c031e`): clickable `assets/gallery.png` preview
+  CTA in both language sections, arrow-style top gallery links, and the
+  **"Get it on SkillHub" badge + Install-via-SkillHub section** that closed the
+  GitHub ↔ SkillHub loop.
+
 ## [1.6.0] - 2026-08-05
 
 ### Added · 新增

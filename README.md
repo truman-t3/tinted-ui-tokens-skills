@@ -95,8 +95,25 @@ goes*. Full wiring steps are in [`agents/`](agents/).
 
 ## Quick Install
 
-Clone the repo once, then point your agent at the matching rule file. Every agent
-shares the same engine and [`INSTRUCTIONS.md`](INSTRUCTIONS.md).
+**Fastest — the one-command installer.** Installs to
+`~/.workbuddy/skills/tinted-ui-tokens-skills` and can wire an agent's native rule
+file into your current project in the same step:
+
+```bash
+./install.sh --agent cursor          # macOS / Linux / Git Bash
+```
+```powershell
+.\install.ps1 -Agent cursor         # Windows PowerShell
+```
+
+Drop the agent flag to install the skill only; `--list` shows all 15 supported
+agents; `--force` replaces an existing install; `--dest DIR` picks a custom
+location. Run from inside the repo and it works **offline** — run the downloaded
+script alone and it clones the repo for you. Both installers are covered by
+[`scripts/test_install.py`](scripts/test_install.py) in CI.
+
+**Manual:** clone the repo once, then point your agent at the matching rule file.
+Every agent shares the same engine and [`INSTRUCTIONS.md`](INSTRUCTIONS.md).
 
 ```bash
 git clone https://github.com/truman-t3/tinted-ui-tokens-skills ./tinted-ui-tokens-skills
@@ -298,7 +315,7 @@ a perfectly "clean" value. See [`references/principles.md`](references/principle
 ## Roadmap
 
 - [x] GitHub Action to validate the skill on every change (frontmatter + generator smoke + golden + contrast + version check)
-- [ ] One-command install script (`install.sh` / `install.ps1`)
+- [x] One-command install script (`install.sh` / `install.ps1`), CI-tested on both shells
 - [ ] Figma Variables export
 - [ ] Brand-color extraction from an uploaded screenshot
 - [ ] More example palettes (cool / warm / balanced) on a comparison page
@@ -392,8 +409,22 @@ RooCode、Kilo Code、Trae、CodeBuddy、Augment 与 WorkBuddy）。
 
 ## 一键安装
 
-先把仓库克隆下来，再把对应的规则文件指向你用的 agent。所有 agent 共用同一个引擎
-与 [`INSTRUCTIONS.md`](INSTRUCTIONS.md)。
+**最省事：一键安装脚本。** 安装到 `~/.workbuddy/skills/tinted-ui-tokens-skills`，
+同一条命令还能把某个 agent 的原生规则文件接进当前项目：
+
+```bash
+./install.sh --agent cursor          # macOS / Linux / Git Bash
+```
+```powershell
+.\install.ps1 -Agent cursor         # Windows PowerShell
+```
+
+去掉 agent 参数就只装技能；`--list` 列出全部 15 个 agent；`--force` 覆盖已有安装；
+`--dest DIR` 自定义位置。在仓库内运行**无需联网**，单独下载脚本运行则会自动 clone。
+两个安装脚本都由 [`scripts/test_install.py`](scripts/test_install.py) 在 CI 中覆盖测试。
+
+**手动方式：** 先把仓库克隆下来，再把对应的规则文件指向你用的 agent。所有 agent
+共用同一个引擎与 [`INSTRUCTIONS.md`](INSTRUCTIONS.md)。
 
 ```bash
 git clone https://github.com/truman-t3/tinted-ui-tokens-skills ./tinted-ui-tokens-skills
@@ -585,7 +616,7 @@ WCAG AA——生成器会实测对比度并在不达标时自动微调文字，�
 ## 路线图
 
 - [x] 用 GitHub Action 在每次改动时自动校验技能（frontmatter + 生成器冒烟 + golden + 对比度 + 版本一致性）
-- [ ] 一键安装脚本（`install.sh` / `install.ps1`）
+- [x] 一键安装脚本（`install.sh` / `install.ps1`），两种 shell 均有 CI 测试
 - [ ] 输出 Figma Variables
 - [ ] 从上传的截图自动提取品牌色
 - [ ] 在对比页上给出更多示例配色（冷 / 暖 / 中性）

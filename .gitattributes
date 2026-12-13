@@ -1,0 +1,16 @@
+# Shell scripts MUST stay LF even on Windows checkouts (CRLF breaks bash).
+install.sh        text eol=lf
+*.sh              text eol=lf
+scripts/*.py      text eol=lf
+
+# PowerShell is happiest with CRLF.
+install.ps1       text eol=crlf
+
+# Text docs normalize to LF in the repo.
+*.md              text
+*.yml             text
+*.json            text
+
+# Binary assets must never be rewritten.
+*.png             binary
+*.svg             text

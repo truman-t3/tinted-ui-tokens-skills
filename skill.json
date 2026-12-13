@@ -3,11 +3,12 @@
   "slug": "tinted-ui-tokens-skills",
   "displayName": "Tinted UI Tokens",
   "description": "Turn one brand color into a complete, production-ready brand-tinted design-token system (CSS / DTCG JSON / Tailwind / SCSS). No pure neutrals anywhere; every surface, border, text layer, shadow, semantic color, gradient and icon carries a few percent of the brand's temperature. Light + dark, WCAG AA guaranteed.",
-  "version": "1.5.0",
+  "version": "1.7.0",
   "author": "truman-t3",
   "license": "MIT",
   "homepage": "https://truman-t3.github.io/tinted-ui-tokens-skills/examples/",
   "repository": "https://github.com/truman-t3/tinted-ui-tokens-skills",
+  "skillhub": "https://skillhub.cn/skills/tinted-ui-tokens-skills",
   "keywords": [
     "ui",
     "ux",
@@ -40,5 +41,5 @@
     "codebuddy",
     "augment"
   ],
-  "install": "git clone https://github.com/truman-t3/tinted-ui-tokens-skills && point your agent's rule file at agents/<platform>/* (see README Quick Install)."
+  "install": "Easiest: skillhub install tinted-ui-tokens-skills --namespace user_fa423024 (or run install.sh / install.ps1). Manual: git clone https://github.com/truman-t3/tinted-ui-tokens-skills && point your agent's rule file at agents/<platform>/* (see README Quick Install)."
 }

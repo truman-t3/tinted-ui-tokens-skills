@@ -9,8 +9,14 @@ on:
     paths:
       - 'SKILL.md'
       - 'INSTRUCTIONS.md'
+      - 'skill.json'
+      - 'CHANGELOG.md'
       - 'scripts/**'
       - 'agents/**'
+      - 'examples/**'
+      - 'README.md'
+      - 'install.sh'
+      - 'install.ps1'
       - '.github/workflows/validate.yml'
   pull_request:
     branches: [main]
@@ -43,22 +49,29 @@ jobs:
         # lowercase) don't crash; invalid input is rejected with a non-zero exit.
         run: python scripts/smoke_test.py
 
-      - name: Version consistency (SKILL.md == CHANGELOG; == tag on release)
+      - name: One-command installer tests
+        # Exercises install.sh end-to-end (list/help, agent rule wiring, overwrite
+        # guard, --force, payload exclusions, installed generator runs) and
+        # install.ps1 when PowerShell is available.
+        run: python scripts/test_install.py
+
+      - name: Version consistency (SKILL.md == CHANGELOG == skill.json; == tag on release)
         # Guardrail (mirrors the reference repo's "check asset sync" idea):
-        # the in-repo version must agree across SKILL.md and CHANGELOG, and when a
-        # tag triggered this run the tag must match too. Catches forgotten bumps.
+        # the version must agree across SKILL.md, CHANGELOG and skill.json, and
+        # when a tag triggered this run the tag must match too. Catches the
+        # forgotten manifest bump that slipped through in 1.6.0.
         run: |
           python - <<'PY'
-          import re, subprocess, sys, os
-          def sh(c):
-              return subprocess.check_output(c, shell=True, text=True).strip()
+          import re, sys, os, json
           skill = open('SKILL.md', encoding='utf-8').read()
           skill_v = re.search(r'^version:\s*(\S+)', skill, re.M).group(1)
           chg = open('CHANGELOG.md', encoding='utf-8').read()
           chg_v = re.search(r'^##\s*\[(\d+\.\d+\.\d+)\]', chg, re.M).group(1)
-          print(f"SKILL.md={skill_v}  CHANGELOG={chg_v}")
-          if skill_v != chg_v:
-              print("VERSION MISMATCH: SKILL.md and CHANGELOG top version differ"); sys.exit(1)
+          manifest_v = json.load(open('skill.json', encoding='utf-8'))['version']
+          print(f"SKILL.md={skill_v}  CHANGELOG={chg_v}  skill.json={manifest_v}")
+          versions = {'SKILL.md': skill_v, 'CHANGELOG': chg_v, 'skill.json': manifest_v}
+          if len(set(versions.values())) != 1:
+              print("VERSION MISMATCH: " + str(versions)); sys.exit(1)
           ref = os.environ.get('GITHUB_REF', '')
           if ref.startswith('refs/tags/v'):
               tag_v = ref[len('refs/tags/v'):]
