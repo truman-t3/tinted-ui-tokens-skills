@@ -31,6 +31,8 @@ All notable changes to this project are documented here. The format is based on
 - **CI `paths` filter** now includes `skill.json`, `CHANGELOG.md`, `README.md`,
   `examples/**`, `install.sh`, `install.ps1` — previously editing those alone
   didn't trigger validation at all.
+- **CI actions modernized**: `actions/checkout@v4` / `actions/setup-python@v5` →
+  `@v7`, clearing the Node.js 20 deprecation warnings on current runners.
 
 ### Docs · 文档
 - README (EN + ZH): Quick Install now leads with the one-command installer;
